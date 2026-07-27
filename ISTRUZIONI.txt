@@ -1,0 +1,13 @@
+AUTOLOG SU IPHONE
+
+1. Carica tutti i file di questa cartella in un sito HTTPS, per esempio GitHub Pages.
+2. Apri il link pubblicato con Safari su iPhone.
+3. Tocca Condividi.
+4. Tocca Aggiungi alla schermata Home.
+5. Attiva "Apri come app web", se visualizzato, e tocca Aggiungi.
+
+IMPORTANTE
+- I dati vengono salvati sul singolo iPhone, nello spazio del sito in Safari.
+- Non cancellare i dati dei siti web di Safari senza prima esportare un backup.
+- Il pulsante Esporta Backup usa il menu Condividi di iPhone quando disponibile.
+- Le notifiche automatiche non sono ancora incluse: la sezione Avvisi mostra le registrazioni e le scadenze inserite.
