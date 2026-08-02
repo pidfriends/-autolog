@@ -1,0 +1,24 @@
+{
+  "vehicles": [
+    {
+      "id": "v_1785491408683",
+      "brand": "Fiat ",
+      "model": "600",
+      "year": 2005,
+      "fuel": "Benzina",
+      "km": 158082,
+      "plate": "CX653DL"
+    }
+  ],
+  "logs": [
+    {
+      "id": "l_1785592712472",
+      "vehicleId": "v_1785491408683",
+      "type": "Tagliando",
+      "date": "2026-07-18",
+      "km": 0,
+      "cost": 60,
+      "workshop": "Andi"
+    }
+  ]
+}

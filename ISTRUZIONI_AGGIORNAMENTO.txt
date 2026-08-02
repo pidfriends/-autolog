@@ -1,0 +1,50 @@
+AUTOLOG 2.1 — AGGIORNAMENTO DELLA WEB APP
+
+PRIMA DI AGGIORNARE
+1. Apri la versione attuale di AutoLog.
+2. Vai in Altro > Backup e importazione.
+3. Premi “Esporta backup completo” e conserva il file JSON nell’app File.
+
+COME CARICARE L’AGGIORNAMENTO SU GITHUB
+1. Estrai lo ZIP AutoLog_2.1_GitHub.zip nell’app File dell’iPhone.
+2. Apri il repository GitHub che usi per AutoLog.
+3. Premi Add file > Upload files.
+4. Seleziona TUTTI i file estratti dallo ZIP.
+5. Conferma la sostituzione dei file che hanno lo stesso nome.
+6. Nel messaggio scrivi: Aggiornamento AutoLog 2.1
+7. Premi Commit changes.
+8. Attendi qualche minuto affinché GitHub Pages pubblichi i nuovi file.
+
+COME FORZARE L’AGGIORNAMENTO SULL’IPHONE
+1. Apri AutoLog dall’icona sulla schermata Home.
+2. Vai in Altro > Preferenze.
+3. Premi “Controlla aggiornamenti”.
+4. Se compare la barra “È disponibile un aggiornamento”, premi “Aggiorna ora”.
+5. In alternativa chiudi completamente AutoLog e riaprila dopo qualche minuto.
+
+DATI ESISTENTI
+L’aggiornamento mantiene i dati già salvati sullo stesso iPhone. È comunque consigliato eseguire prima il backup.
+La migrazione dalla precedente versione con localStorage è automatica.
+
+NOTIFICHE SU IPHONE
+- Installa AutoLog sulla schermata Home tramite Safari.
+- Apri Avvisi e premi “Attiva notifiche”.
+- Scegli liberamente data e ora dell’avviso in ogni scadenza.
+- Per un avviso affidabile anche quando la web app è completamente chiusa, premi “Calendario” sulla scadenza e aggiungi l’evento al Calendario iPhone.
+
+SINCRONIZZAZIONE FACOLTATIVA
+Per sincronizzare più dispositivi serve un progetto Supabase. Esegui una volta il file SUPABASE_SETUP.sql nel pannello SQL di Supabase, poi inserisci URL e chiave anon pubblica nella sezione Altro > Sincronizzazione dispositivi.
+
+FILE DA CARICARE
+- index.html
+- styles.css
+- app.js
+- sw.js
+- manifest.webmanifest
+- icon-180.png
+- icon-192.png
+- icon-512.png
+- SUPABASE_SETUP.sql
+- ISTRUZIONI_AGGIORNAMENTO.txt
+
+Non caricare direttamente lo ZIP nel repository: GitHub Pages deve trovare i singoli file estratti nella cartella principale.

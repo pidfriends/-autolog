@@ -1,25 +1,23 @@
 {
-  "name": "AutoLog",
+  "id": "./",
+  "name": "AutoLog 2.1 - Garage e manutenzione",
   "short_name": "AutoLog",
-  "description": "Registro semplice di manutenzioni, spese e scadenze dei veicoli.",
+  "description": "Gestisci veicoli, manutenzioni, carburante, gomme, spese, documenti e scadenze.",
   "lang": "it-IT",
-  "start_url": "./",
+  "start_url": "./?source=home",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#1d4ed8",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f6f8fb",
+  "theme_color": "#155eef",
+  "categories": ["utilities", "productivity"],
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Aggiungi manutenzione", "short_name": "Manutenzione", "url": "./?open=maintenance", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "Aggiungi scadenza", "short_name": "Scadenza", "url": "./?open=reminder", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
   ]
 }

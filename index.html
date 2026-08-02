@@ -1,724 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#155eef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AutoLog">
+  <meta name="format-detection" content="telephone=no">
   <title>AutoLog</title>
-  <meta name="application-name" content="AutoLog" />
-  <meta name="apple-mobile-web-app-title" content="AutoLog" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="./icon-180.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  
-  <style>
-    :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --primary-light: #eff6ff;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --ok: #22c55e;
-      --warning: #f97316;
-      --danger: #ef4444;
-      --border: #e2e8f0;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      padding-bottom: 90px;
-    }
-
-    /* Header Mobile Top Bar */
-    header {
-      background-color: var(--primary);
-      color: white;
-      padding: 18px 20px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 { font-size: 1.4rem; font-weight: 800; tracking: -0.5px; }
-    header .slogan { font-size: 0.75rem; opacity: 0.85; font-weight: 400; }
-
-    /* Contenuto Schermate */
-    .container { padding: 16px; max-width: 600px; margin: 0 auto; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; animation: fadeIn 0.2s ease-in-out; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Card generali */
-    .card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-
-    /* Pulsanti Grandi e Intuitivi */
-    .btn {
-      width: 100%;
-      padding: 16px;
-      border-radius: 14px;
-      border: none;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-secondary { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary); }
-    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
-
-    /* Status Badges */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .status-ok { background: #dcfce7; color: #15803d; }
-    .status-warning { background: #ffedd5; color: #c2410c; }
-    .status-danger { background: #fee2e2; color: #b91c1c; }
-
-    /* Elementi Garage */
-    .vehicle-card {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .vehicle-header {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .vehicle-img {
-      width: 65px;
-      height: 65px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: var(--primary-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-    }
-
-    .vehicle-title h3 { font-size: 1.2rem; margin-bottom: 2px; }
-    .vehicle-title p { font-size: 0.85rem; color: var(--text-muted); }
-
-    /* Input & Form Grandi */
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
-    .form-control {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 1rem;
-      background: #fafafa;
-      outline: none;
-    }
-    .form-control:focus { border-color: var(--primary); background: #fff; }
-
-    /* Bottom Navigation Bar */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 70px;
-      background: var(--card-bg);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 1000;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      font-weight: 600;
-      width: 20%;
-      cursor: pointer;
-    }
-
-    .nav-btn .icon { font-size: 1.4rem; }
-    .nav-btn.active { color: var(--primary); }
-
-    .nav-add-btn {
-      background: var(--primary);
-      color: white;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.4);
-      margin-top: -25px;
-      border: 3px solid white;
-    }
-
-    /* Passaporto Manutenzione Overlay / Printable */
-    .passport-modal {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: white;
-      z-index: 2000;
-      padding: 20px;
-      overflow-y: auto;
-    }
-
-    @media print {
-      body * { visibility: hidden; }
-      .passport-modal, .passport-modal * { visibility: visible; }
-      .passport-modal { position: absolute; left: 0; top: 0; width: 100%; }
-      .no-print { display: none !important; }
-    }
-  </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div id="offline-banner" class="offline-banner hidden">Sei offline. AutoLog continua a funzionare sul dispositivo.</div>
+  <div id="update-banner" class="update-banner hidden"><span>È disponibile un aggiornamento di AutoLog.</span><button id="apply-update-btn" type="button">Aggiorna ora</button></div>
 
-  <!-- HEADER top -->
-  <header>
+  <header class="topbar">
     <div>
-      <h1 id="top-title">🚗 AutoLog</h1>
-      <span class="slogan">La storia della tua auto, sempre con te.</span>
+      <div class="eyebrow">AUTOLOG 2.1</div>
+      <h1 id="page-title">Il tuo garage</h1>
     </div>
-    <span class="status-badge status-ok" style="background: rgba(255,255,255,0.2); color: white;">v1.0</span>
+    <button id="header-alert-btn" class="icon-button" type="button" aria-label="Apri avvisi">
+      <span aria-hidden="true">🔔</span>
+      <span id="header-alert-count" class="count-badge hidden">0</span>
+    </button>
   </header>
 
-  <div class="container">
-
-    <!-- 1. TAB HOME -->
-    <section id="tab-home" class="tab-content active">
-      <div class="card" style="background: linear-gradient(135deg, #1d4ed8, #2563eb); color: white;">
-        <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Benvenuto nel tuo Garage!</h2>
-        <p style="font-size: 0.85rem; opacity: 0.9;">Tieni sotto controllo manutenzioni, spese e scadenze dei tuoi veicoli.</p>
+  <main class="app-shell">
+    <section id="view-home" class="view active" aria-labelledby="page-title">
+      <div id="welcome-card" class="hero-card">
+        <div>
+          <span class="hero-kicker">TUTTO SOTTO CONTROLLO</span>
+          <h2>Auto, spese e scadenze in un solo posto.</h2>
+          <p>Funziona anche offline e salva i dati sul tuo iPhone.</p>
+        </div>
+        <div class="hero-emoji" aria-hidden="true">🚘</div>
       </div>
 
-      <!-- Statistiche Rapide -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
-        <div class="card" style="margin: 0; text-align: center;">
-          <small style="color: var(--text-muted); font-weight: bold; text-transform: uppercase; font-size: 0.7rem;">Veicoli</small>
-          <div id="stat-vehicles-count" style="font-size: 1.6rem; font-weight: 800; color: var(--primary); margin-top: 2px;">0</div>
-        </div>
-        <div class="card" style="margin: 0; text-align: center;">
-          <small style="color: var(--text-muted); font-weight: bold; text-transform: uppercase; font-size: 0.7rem;">Spesa Totale</small>
-          <div id="stat-total-spent" style="font-size: 1.6rem; font-weight: 800; color: var(--text); margin-top: 2px;">€ 0</div>
-        </div>
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span>Veicoli</span>
+          <strong id="stat-vehicles">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Spese anno</span>
+          <strong id="stat-year-cost">€ 0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Scadenze urgenti</span>
+          <strong id="stat-urgent">0</strong>
+        </article>
       </div>
 
-      <h3 style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px;">PANORAMICA SCADENZE</h3>
-      <div id="home-reminders-list">
-        <!-- Render dinamico -->
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">PROSSIMI AVVISI</span>
+          <h2>Da ricordare</h2>
+        </div>
+        <button class="text-button" type="button" data-nav="reminders">Vedi tutti</button>
+      </div>
+      <div id="home-reminders" class="stack"></div>
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">ULTIME ATTIVITÀ</span>
+          <h2>Storico recente</h2>
+        </div>
+      </div>
+      <div id="home-recent" class="stack"></div>
+    </section>
+
+    <section id="view-garage" class="view">
+      <div class="section-heading top-section">
+        <div>
+          <span class="section-kicker">I TUOI VEICOLI</span>
+          <h2>Garage</h2>
+        </div>
+        <button class="small-button primary" type="button" data-open-form="vehicle">＋ Auto</button>
+      </div>
+      <div class="search-toolbar">
+        <input id="garage-search" type="search" placeholder="Cerca marca, modello o targa" aria-label="Cerca veicolo">
+        <select id="garage-sort" aria-label="Ordina veicoli">
+          <option value="name">Ordina per nome</option>
+          <option value="recent">Ultimi modificati</option>
+          <option value="km">Più chilometri</option>
+        </select>
+      </div>
+      <div id="garage-list" class="stack"></div>
+    </section>
+
+    <section id="view-add" class="view">
+      <div class="section-heading top-section">
+        <div>
+          <span class="section-kicker">INSERIMENTO RAPIDO</span>
+          <h2>Cosa vuoi registrare?</h2>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" type="button" data-open-form="maintenance"><span>🔧</span><strong>Manutenzione</strong><small>Tagliando, freni, batteria…</small></button>
+        <button class="quick-card" type="button" data-open-form="reminder"><span>🔔</span><strong>Scadenza</strong><small>Bollo, assicurazione, revisione…</small></button>
+        <button class="quick-card" type="button" data-open-form="fuel"><span>⛽</span><strong>Carburante</strong><small>Rifornimento e consumi</small></button>
+        <button class="quick-card" type="button" data-open-form="tires"><span>🛞</span><strong>Gomme</strong><small>Estive, invernali e deposito</small></button>
+        <button class="quick-card" type="button" data-open-form="document"><span>📎</span><strong>Documento</strong><small>Foto, fattura o ricevuta</small></button>
+        <button class="quick-card" type="button" data-open-form="vehicle"><span>🚗</span><strong>Nuova auto</strong><small>Aggiungi un veicolo</small></button>
       </div>
     </section>
 
-    <!-- 2. TAB GARAGE -->
-    <section id="tab-garage" class="tab-content">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h3 style="font-size: 1.1rem;">Il Mio Garage</h3>
-        <button class="btn btn-secondary" style="width: auto; padding: 8px 14px; font-size: 0.85rem;" onclick="switchTab('add')">➕ Aggiungi Auto</button>
+    <section id="view-reminders" class="view">
+      <div class="section-heading top-section">
+        <div>
+          <span class="section-kicker">SCADENZE E NOTIFICHE</span>
+          <h2>Avvisi</h2>
+        </div>
+        <button class="small-button primary" type="button" data-open-form="reminder">＋ Avviso</button>
       </div>
-
-      <div id="garage-list">
-        <!-- Render dinamico veicoli -->
+      <div id="notification-setup-card" class="info-card"></div>
+      <div class="filter-row" id="reminder-filters">
+        <button class="filter-chip active" type="button" data-reminder-filter="open">Da fare</button>
+        <button class="filter-chip" type="button" data-reminder-filter="all">Tutti</button>
+        <button class="filter-chip" type="button" data-reminder-filter="done">Completati</button>
       </div>
+      <div id="reminders-list" class="stack"></div>
     </section>
 
-    <!-- 3. TAB AGGIUNGI -->
-    <section id="tab-add" class="tab-content">
-      <div class="card">
-        <h2 style="font-size: 1.2rem; margin-bottom: 15px;">➕ Cosa vuoi inserire?</h2>
-        
-        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-          <button id="btn-mode-log" class="btn btn-primary" onclick="setAddMode('log')">🔧 Manutenzione</button>
-          <button id="btn-mode-vehicle" class="btn btn-secondary" onclick="setAddMode('vehicle')">🚗 Nuova Auto</button>
+    <section id="view-more" class="view">
+      <div class="section-heading top-section">
+        <div>
+          <span class="section-kicker">DATI E IMPOSTAZIONI</span>
+          <h2>Altro</h2>
         </div>
+      </div>
 
-        <!-- FORM NUOVA MANUTENZIONE -->
-        <form id="form-add-log" onsubmit="handleSaveLog(event)">
-          <div class="form-group">
-            <label>Seleziona Veicolo</label>
-            <select id="log-vehicle-select" class="form-control" required></select>
-          </div>
-
-          <div class="form-group">
-            <label>Tipo Intervento</label>
-            <select id="log-type" class="form-control" required>
-              <option value="Tagliando">Tagliando completo</option>
-              <option value="Cambio olio">Cambio olio e filtri</option>
-              <option value="Cambio gomme">Cambio gomme</option>
-              <option value="Freni">Freni / Pasticche</option>
-              <option value="Batteria">Batteria</option>
-              <option value="Distribuzione">Cinghia Distribuzione</option>
-              <option value="Revisione">Revisione Ministeriale</option>
-              <option value="Assicurazione">Rinnovo Assicurazione</option>
-              <option value="Bollo">Pagamento Bollo</option>
-              <option value="Altro">Altro intervento</option>
+      <details class="panel" open>
+        <summary><span>🧾 Storico completo</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body">
+          <div class="search-toolbar vertical-mobile">
+            <input id="activity-search" type="search" placeholder="Cerca intervento, officina o veicolo" aria-label="Cerca nello storico">
+            <select id="activity-filter" aria-label="Filtra storico">
+              <option value="all">Tutte le attività</option>
+              <option value="maintenance">Manutenzioni</option>
+              <option value="fuel">Rifornimenti</option>
+              <option value="tires">Gomme</option>
             </select>
           </div>
+          <div id="activity-archive" class="stack compact-stack"></div>
+        </div>
+      </details>
 
-          <div class="form-group">
-            <label>Data Intervento / Scadenza</label>
-            <input type="date" id="log-date" class="form-control" required />
-          </div>
+      <details class="panel" open>
+        <summary><span>📊 Statistiche spese</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body">
+          <div id="expense-summary" class="mini-stat-grid"></div>
+          <div id="expense-chart" class="chart-wrap"></div>
+          <div id="category-chart" class="chart-wrap"></div>
+        </div>
+      </details>
 
-          <div class="form-group">
-            <label>Chilometraggio Attuale (km)</label>
-            <input type="number" id="log-km" placeholder="Es. 132540" class="form-control" />
-          </div>
+      <details class="panel">
+        <summary><span>⛽ Consumi carburante</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body" id="fuel-summary"></div>
+      </details>
 
-          <div class="form-group">
-            <label>Costo Sostenuto (€)</label>
-            <input type="number" step="0.01" id="log-cost" placeholder="0.00" class="form-control" />
-          </div>
+      <details class="panel">
+        <summary><span>📎 Documenti e allegati</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body">
+          <button class="wide-button secondary" type="button" data-open-form="document">＋ Aggiungi documento</button>
+          <div id="documents-list" class="stack compact-stack"></div>
+        </div>
+      </details>
 
-          <div class="form-group">
-            <label>Officina / Note</label>
-            <input type="text" id="log-workshop" placeholder="Es. Officina Rossi - Sostituite pasticche" class="form-control" />
-          </div>
+      <details class="panel">
+        <summary><span>💾 Backup e importazione</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body button-stack">
+          <button id="export-backup-btn" class="wide-button primary" type="button">Esporta backup completo</button>
+          <label class="wide-button secondary file-button">Importa backup<input id="import-backup-input" type="file" accept="application/json,.json" hidden></label>
+          <p class="helper">Il backup include veicoli, interventi, scadenze, carburante, gomme e allegati.</p>
+        </div>
+      </details>
 
-          <button type="submit" class="btn btn-primary">💾 Salva Manutenzione</button>
-        </form>
+      <details class="panel">
+        <summary><span>☁️ Sincronizzazione dispositivi</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body" id="cloud-panel"></div>
+      </details>
 
-        <!-- FORM NUOVO VEICOLO -->
-        <form id="form-add-vehicle" onsubmit="handleSaveVehicle(event)" style="display: none;">
-          <div class="form-group">
-            <label>Marca</label>
-            <input type="text" id="v-brand" placeholder="Es. Peugeot" class="form-control" required />
-          </div>
+      <details class="panel">
+        <summary><span>🔐 Password e Face ID</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body" id="security-panel"></div>
+      </details>
 
-          <div class="form-group">
-            <label>Modello</label>
-            <input type="text" id="v-model" placeholder="Es. 2008" class="form-control" required />
-          </div>
+      <details class="panel">
+        <summary><span>⚙️ Preferenze</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body" id="preferences-panel"></div>
+      </details>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <div class="form-group">
-              <label>Anno</label>
-              <input type="number" id="v-year" placeholder="Es. 2018" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label>Km Attuali</label>
-              <input type="number" id="v-km" placeholder="Es. 132000" class="form-control" required />
-            </div>
-          </div>
+      <details class="panel danger-panel">
+        <summary><span>🗑️ Ripristino</span><span class="chevron">⌄</span></summary>
+        <div class="panel-body">
+          <button id="reset-app-btn" class="wide-button danger" type="button">Cancella tutti i dati</button>
+        </div>
+      </details>
 
-          <div class="form-group">
-            <label>Alimentazione</label>
-            <select id="v-fuel" class="form-control">
-              <option>Benzina</option>
-              <option>Diesel</option>
-              <option>Ibrida</option>
-              <option>Elettrica</option>
-              <option>GPL / Metano</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Targa (opzionale)</label>
-            <input type="text" id="v-plate" placeholder="Es. GA987CD" class="form-control" />
-          </div>
-
-          <button type="submit" class="btn btn-primary">🚗 Aggiungi al Garage</button>
-        </form>
-
-      </div>
+      <p class="app-version">AutoLog 2.1 · dati personali salvati sul dispositivo</p>
     </section>
+  </main>
 
-    <!-- 4. TAB PROMEMORIA -->
-    <section id="tab-reminders" class="tab-content">
-      <h3 style="font-size: 1.1rem; margin-bottom: 12px;">🔔 Registro Scadenze & Avvisi</h3>
-      <div id="reminders-full-list">
-        <!-- Render dinamico -->
-      </div>
-    </section>
-
-    <!-- 5. TAB PROFILO -->
-    <section id="tab-profile" class="tab-content">
-      <div class="card" style="text-align: center; padding: 25px 15px;">
-        <div style="font-size: 3.5rem; margin-bottom: 10px;">👤</div>
-        <h2 style="font-size: 1.3rem;">Il tuo AutoLog</h2>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Dati salvati in locale nel tuo smartphone.</p>
-      </div>
-
-      <div class="card">
-        <h3 style="font-size: 1rem; margin-bottom: 12px;">Gestione Dati</h3>
-        <button class="btn btn-secondary" onclick="exportData()" style="margin-bottom: 10px;">📥 Esporta Backup Dati (JSON)</button>
-        <button class="btn btn-danger" onclick="resetData()">🗑️ Ripristina Dati Iniziali</button>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- MODAL: PASSAPORTO MANUTENZIONE -->
-  <div id="passport-modal" class="passport-modal">
-    <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-      <button class="btn btn-secondary" style="width: auto; padding: 8px 16px;" onclick="closePassport()">⬅️ Indietro</button>
-      <button class="btn btn-primary" style="width: auto; padding: 8px 16px;" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
-    </div>
-
-    <div id="passport-print-content">
-      <!-- Generato dinamicamente -->
-    </div>
-  </div>
-
-  <!-- BOTTOM NAVIGATION BAR -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('home')">
-      <span class="icon">🏠</span>
-      <span>Home</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('garage')">
-      <span class="icon">🚗</span>
-      <span>Garage</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('add')">
-      <div class="nav-add-btn">➕</div>
-      <span style="margin-top: 18px;">Aggiungi</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('reminders')">
-      <span class="icon">🔔</span>
-      <span>Avvisi</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('profile')">
-      <span class="icon">👤</span>
-      <span>Profilo</span>
-    </button>
+  <nav class="bottom-nav" aria-label="Navigazione principale">
+    <button class="nav-item active" type="button" data-nav="home"><span>🏠</span><small>Home</small></button>
+    <button class="nav-item" type="button" data-nav="garage"><span>🚗</span><small>Garage</small></button>
+    <button class="nav-item nav-main" type="button" data-nav="add"><span>＋</span><small>Aggiungi</small></button>
+    <button class="nav-item" type="button" data-nav="reminders"><span>🔔</span><small>Avvisi</small></button>
+    <button class="nav-item" type="button" data-nav="more"><span>•••</span><small>Altro</small></button>
   </nav>
 
-  <script>
-    // DATI INIZIALI PRECARICATI (Dall'esempio di progetto del cliente)
-    const initialData = {
-      vehicles: [
-        { id: 'v1', brand: 'Peugeot', model: '2008', year: 2018, fuel: 'Diesel', km: 132540, plate: 'GA987CD' },
-        { id: 'v2', brand: 'Fiat', model: '600', year: 2005, fuel: 'Benzina', km: 88300, plate: 'EF123AB' }
-      ],
-      logs: [
-        { id: 'l1', vehicleId: 'v1', type: 'Tagliando', date: '2026-02-10', km: 130000, cost: 240.00, workshop: 'Officina Autorizzata' },
-        { id: 'l2', vehicleId: 'v2', type: 'Revisione', date: '2026-08-10', km: 88000, cost: 79.00, workshop: 'Centro Revisioni' },
-        { id: 'l3', vehicleId: 'v2', type: 'Assicurazione', date: '2026-07-20', km: 88200, cost: 310.00, workshop: 'Rinnovo Annuale' }
-      ]
-    };
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+  <section id="form-modal" class="sheet-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div>
+        <span id="modal-kicker" class="section-kicker">NUOVO</span>
+        <h2 id="modal-title">Inserimento</h2>
+      </div>
+      <button id="close-modal-btn" class="icon-button ghost" type="button" aria-label="Chiudi">✕</button>
+    </div>
+    <form id="dynamic-form" class="modal-form"></form>
+  </section>
 
-    // Inizializzazione dallo Storage locale o da dati default
-    let db = JSON.parse(localStorage.getItem('autolog_db')) || initialData;
+  <section id="detail-modal" class="full-modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <header class="full-modal-header no-print">
+      <button id="close-detail-btn" class="small-button secondary" type="button">← Indietro</button>
+      <h2 id="detail-title">Dettaglio</h2>
+      <button id="detail-action-btn" class="small-button primary" type="button">Azione</button>
+    </header>
+    <div id="detail-content" class="full-modal-content"></div>
+  </section>
 
-    function saveDB() {
-      localStorage.setItem('autolog_db', JSON.stringify(db));
-      renderApp();
-    }
+  <section id="lock-screen" class="lock-screen hidden" aria-labelledby="lock-title">
+    <div class="lock-card">
+      <div class="lock-icon">🔐</div>
+      <h1 id="lock-title">AutoLog bloccata</h1>
+      <p>I dati restano nascosti finché non sblocchi l’app.</p>
+      <div id="lock-actions" class="button-stack"></div>
+      <p id="lock-message" class="form-message"></p>
+    </div>
+  </section>
 
-    // Navigazione Tab
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-      document.getElementById('tab-' + tabName).classList.add('active');
-      
-      const tabIndices = { home: 0, garage: 1, add: 2, reminders: 3, profile: 4 };
-      document.querySelectorAll('.nav-btn')[tabIndices[tabName]].classList.add('active');
-
-      const titles = {
-        home: '🏠 Home',
-        garage: '🚗 Il mio Garage',
-        add: '➕ Registra Attività',
-        reminders: '🔔 Avvisi & Scadenze',
-        profile: '👤 Profilo Utente'
-      };
-      document.getElementById('top-title').innerText = titles[tabName];
-    }
-
-    function setAddMode(mode) {
-      const formLog = document.getElementById('form-add-log');
-      const formVehicle = document.getElementById('form-add-vehicle');
-      const btnLog = document.getElementById('btn-mode-log');
-      const btnVehicle = document.getElementById('btn-mode-vehicle');
-
-      if (mode === 'log') {
-        formLog.style.display = 'block';
-        formVehicle.style.display = 'none';
-        btnLog.className = 'btn btn-primary';
-        btnVehicle.className = 'btn btn-secondary';
-      } else {
-        formLog.style.display = 'none';
-        formVehicle.style.display = 'block';
-        btnLog.className = 'btn btn-secondary';
-        btnVehicle.className = 'btn btn-primary';
-      }
-    }
-
-    // Salva nuova auto
-    function handleSaveVehicle(e) {
-      e.preventDefault();
-      const newV = {
-        id: 'v_' + Date.now(),
-        brand: document.getElementById('v-brand').value,
-        model: document.getElementById('v-model').value,
-        year: parseInt(document.getElementById('v-year').value),
-        fuel: document.getElementById('v-fuel').value,
-        km: parseInt(document.getElementById('v-km').value),
-        plate: document.getElementById('v-plate').value
-      };
-
-      db.vehicles.push(newV);
-      saveDB();
-      document.getElementById('form-add-vehicle').reset();
-      switchTab('garage');
-    }
-
-    // Salva nuova manutenzione
-    function handleSaveLog(e) {
-      e.preventDefault();
-      const vId = document.getElementById('log-vehicle-select').value;
-      const kmEntered = parseInt(document.getElementById('log-km').value) || 0;
-
-      const newLog = {
-        id: 'l_' + Date.now(),
-        vehicleId: vId,
-        type: document.getElementById('log-type').value,
-        date: document.getElementById('log-date').value,
-        km: kmEntered,
-        cost: parseFloat(document.getElementById('log-cost').value) || 0,
-        workshop: document.getElementById('log-workshop').value
-      };
-
-      // Aggiorna km dell'auto se i km inseriti sono maggiori
-      const v = db.vehicles.find(item => item.id === vId);
-      if (v && kmEntered > v.km) {
-        v.km = kmEntered;
-      }
-
-      db.logs.unshift(newLog);
-      saveDB();
-      document.getElementById('form-add-log').reset();
-      switchTab('home');
-    }
-
-    // Rendering principale dell'applicazione
-    function renderApp() {
-      // 1. Popola select veicoli nel form
-      const vSelect = document.getElementById('log-vehicle-select');
-      vSelect.innerHTML = db.vehicles.map(v => `<option value="${v.id}">${v.brand} ${v.model} (${v.plate || 'No Targa'})</option>`).join('');
-
-      // 2. Render Garage
-      const garageList = document.getElementById('garage-list');
-      if (db.vehicles.length === 0) {
-        garageList.innerHTML = `<div class="card"><p style="text-align:center; color: var(--text-muted);">Nessun veicolo nel garage.</p></div>`;
-      } else {
-        garageList.innerHTML = db.vehicles.map(v => {
-          const vLogs = db.logs.filter(l => l.vehicleId === v.id);
-          const totalSpent = vLogs.reduce((acc, curr) => acc + curr.cost, 0);
-
-          return `
-            <div class="card vehicle-card">
-              <div class="vehicle-header">
-                <div class="vehicle-img">🚗</div>
-                <div class="vehicle-title">
-                  <h3>${v.brand} ${v.model}</h3>
-                  <p>Anno ${v.year} • ${v.km.toLocaleString()} km • ${v.fuel}</p>
-                  ${v.plate ? `<p style="font-weight:bold; color: var(--primary); font-size: 0.8rem;">Targa: ${v.plate}</p>` : ''}
-                </div>
-              </div>
-              
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
-                <span class="status-badge status-ok">🟢 Tutto in regola</span>
-                <span style="font-size: 0.9rem; font-weight: bold;">Spesa: € ${totalSpent.toFixed(2)}</span>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
-                <button class="btn btn-secondary" style="padding: 10px; font-size: 0.8rem;" onclick="openPassport('${v.id}')">📄 Passaporto PDF</button>
-                <button class="btn btn-danger" style="padding: 10px; font-size: 0.8rem;" onclick="deleteVehicle('${v.id}')">🗑️ Rimuovi</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // 3. Render Dashboard Stats & Scadenze
-      document.getElementById('stat-vehicles-count').innerText = db.vehicles.length;
-      const totalAllSpent = db.logs.reduce((acc, curr) => acc + curr.cost, 0);
-      document.getElementById('stat-total-spent').innerText = `€ ${totalAllSpent.toFixed(0)}`;
-
-      // Render lista scadenze/log
-      const remindersHome = document.getElementById('home-reminders-list');
-      const remindersFull = document.getElementById('reminders-full-list');
-
-      if (db.logs.length === 0) {
-        remindersHome.innerHTML = `<div class="card"><p style="color:var(--text-muted); text-align:center;">Nessuna attività registrata.</p></div>`;
-        remindersFull.innerHTML = `<div class="card"><p style="color:var(--text-muted); text-align:center;">Nessuna attività registrata.</p></div>`;
-      } else {
-        const logsHtml = db.logs.map(l => {
-          const v = db.vehicles.find(item => item.id === l.vehicleId) || { brand: 'Veicolo', model: '' };
-          return `
-            <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
-              <div>
-                <strong style="font-size: 0.95rem; display: block;">${l.type}</strong>
-                <small style="color: var(--text-muted);">${v.brand} ${v.model} • ${l.date}</small>
-                ${l.workshop ? `<p style="font-size: 0.8rem; color: var(--text-muted); margin-top:2px;">${l.workshop}</p>` : ''}
-              </div>
-              <div style="text-align: right;">
-                <span style="font-weight: bold; color: var(--primary);">€ ${l.cost.toFixed(2)}</span>
-                <span style="display: block; font-size: 0.75rem; color: var(--text-muted);">${l.km ? l.km + ' km' : ''}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        remindersHome.innerHTML = logsHtml;
-        remindersFull.innerHTML = logsHtml;
-      }
-    }
-
-    // Genera "Passaporto Manutenzione" Stampabile
-    function openPassport(vehicleId) {
-      const v = db.vehicles.find(item => item.id === vehicleId);
-      const vLogs = db.logs.filter(l => l.vehicleId === vehicleId);
-
-      const passportContent = document.getElementById('passport-print-content');
-      passportContent.innerHTML = `
-        <div style="border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px;">
-          <h1 style="color: var(--primary); font-size: 1.8rem;">🚗 AutoLog — Passaporto Manutenzione</h1>
-          <p style="color: var(--text-muted);">Certificato Storico Manutenzioni Veicolo</p>
-        </div>
-
-        <div style="background: var(--primary-light); padding: 15px; border-radius: 12px; margin-bottom: 20px;">
-          <h2>${v.brand} ${v.model} (${v.year})</h2>
-          <p><strong>Targa:</strong> ${v.plate || 'N.D.'} | <strong>Alimentazione:</strong> ${v.fuel} | <strong>Km Attuali:</strong> ${v.km.toLocaleString()} km</p>
-        </div>
-
-        <h3>Storico Interventi Registrati</h3>
-        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
-          <thead>
-            <tr style="background: #f1f5f9; text-align: left;">
-              <th style="padding: 10px; border: 1px solid #cbd5e1;">Data</th>
-              <th style="padding: 10px; border: 1px solid #cbd5e1;">Intervento</th>
-              <th style="padding: 10px; border: 1px solid #cbd5e1;">Km</th>
-              <th style="padding: 10px; border: 1px solid #cbd5e1;">Costo</th>
-              <th style="padding: 10px; border: 1px solid #cbd5e1;">Note/Officina</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${vLogs.map(l => `
-              <tr>
-                <td style="padding: 10px; border: 1px solid #cbd5e1;">${l.date}</td>
-                <td style="padding: 10px; border: 1px solid #cbd5e1;"><strong>${l.type}</strong></td>
-                <td style="padding: 10px; border: 1px solid #cbd5e1;">${l.km ? l.km.toLocaleString() : '-'}</td>
-                <td style="padding: 10px; border: 1px solid #cbd5e1;">€ ${l.cost.toFixed(2)}</td>
-                <td style="padding: 10px; border: 1px solid #cbd5e1;">${l.workshop || '-'}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
-
-      document.getElementById('passport-modal').style.display = 'block';
-    }
-
-    function closePassport() {
-      document.getElementById('passport-modal').style.display = 'none';
-    }
-
-    function deleteVehicle(vId) {
-      if (confirm('Sei sicuro di voler eliminare questo veicolo e il suo storico?')) {
-        db.vehicles = db.vehicles.filter(v => v.id !== vId);
-        db.logs = db.logs.filter(l => l.vehicleId !== vId);
-        saveDB();
-      }
-    }
-
-    function resetData() {
-      if (confirm('Ripristinare i dati iniziali di esempio?')) {
-        db = JSON.parse(JSON.stringify(initialData));
-        saveDB();
-      }
-    }
-
-    async function exportData() {
-      const json = JSON.stringify(db, null, 2);
-      const blob = new Blob([json], { type: 'application/json' });
-      const file = new File([blob], 'autolog_backup.json', { type: 'application/json' });
-
-      try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: 'Backup AutoLog',
-            text: 'Backup dei dati AutoLog',
-            files: [file]
-          });
-          return;
-        }
-      } catch (error) {
-        if (error && error.name === 'AbortError') return;
-      }
-
-      const url = URL.createObjectURL(blob);
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.href = url;
-      downloadAnchor.download = 'autolog_backup.json';
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    // Registra la web app per l'uso offline
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // L'app continua a funzionare online anche se la cache offline non è disponibile.
-        });
-      });
-    }
-
-    // Inizializzazione al caricamento
-    renderApp();
-  </script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
